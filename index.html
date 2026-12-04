@@ -69,14 +69,18 @@ p{margin:0 0 1em}
 
 /* hero: text vlevo, fotka uprostřed jako úzký svislý pás, formulář vpravo */
 .hero{padding:56px 0 72px;border-bottom:1px solid var(--rule)}
-.hero__in{display:grid;grid-template-columns:1.05fr .62fr .86fr;gap:40px;align-items:stretch}
-.hero__text{padding-top:10px;display:flex;flex-direction:column;justify-content:center}
+.hero__in{display:grid;grid-template-columns:1.05fr .62fr .86fr;gap:22px 40px;align-items:stretch;grid-template-areas:"text photo form" "list photo form";grid-template-rows:auto 1fr}
+.hero__text{grid-area:text;justify-content:flex-end}
+.hero__list{grid-area:list}
+.hero__photo{grid-area:photo}
+.card-f{grid-area:form}
+.hero__text{padding-top:10px;display:flex;flex-direction:column}
 .kicker{font:600 13px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--plum-3);margin:0 0 22px;display:flex;align-items:center;gap:12px}
 .kicker::before{content:"";width:36px;height:2px;background:var(--mustard)}
 .hero h1{font-size:clamp(40px,4.6vw,64px);color:var(--plum)}
 .hero h1 span{display:block}
 .lead{font-size:20px;color:var(--ink);max-width:30em}
-.hero__list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--rule)}
+.hero__list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .hero__list li{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--rule);font-size:17px}
 .hero__list b{font-weight:700;color:var(--plum)}
 .hero__photo{position:relative}
@@ -192,7 +196,7 @@ dialog h2{color:var(--plum);font-size:30px}
 .sticky{display:none}
 
 @media (max-width:1080px){
-  .hero__in{grid-template-columns:1fr 1fr;grid-template-areas:"text form" "photo photo"}
+  .hero__in{grid-template-columns:1fr 1fr;grid-template-areas:"text form" "list form" "photo photo"}
   .hero__text{grid-area:text}
   .card-f{grid-area:form}
   .hero__photo{grid-area:photo}
@@ -206,7 +210,7 @@ dialog h2{color:var(--plum);font-size:30px}
   .mnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bone);border-bottom:1px solid var(--rule);padding:6px 28px 14px}
   .mnav.on{display:block}
   .mnav a{display:block;padding:11px 0;color:var(--ink);text-decoration:none;font-size:18px;border-bottom:1px solid var(--rule)}
-  .hero__in{grid-template-columns:1fr;grid-template-areas:"text" "form" "photo";gap:32px}
+  .hero__in{grid-template-columns:1fr;grid-template-areas:"text" "form" "list" "photo";gap:32px}
   .buy,.proc,.price,.prep{grid-template-columns:1fr;gap:36px}
   .buy__photo img{aspect-ratio:4/3}
   .qa{columns:1}
@@ -274,13 +278,14 @@ dialog h2{color:var(--plum);font-size:30px}
       <p class="kicker">Výkup nemovitostí</p>
       <h1><span>Váš byt, dům</span><span>nebo pozemek v Brně</span><span>a okolí vykoupíme.</span></h1>
       <p class="lead">Napište nám přes formulář na této stránce. Ozveme se, přijedeme na prohlídku a připravíme nabídku s vysvětlením, jak jsme k částce došli.</p>
-      <ul class="hero__list">
+    </div>
+
+    <ul class="hero__list">
         <li><b>Až 90 %</b><span>tržní hodnoty podle stavu, lokality a právních vad</span></li>
         <li><b>Do 24 hodin</b><span>můžete mít peníze od podpisu smlouvy</span></li>
         <li><b>Bez provize</b><span>převod a právní servis platíme my</span></li>
         <li><b>I s dluhem</b><span>hypotéku nebo exekuci vyrovnáme z kupní ceny</span></li>
       </ul>
-    </div>
 
     <figure class="hero__photo">
       <img src="img/fasada.webp" alt="Fasáda bytového domu v Brně" width="864" height="1152">
